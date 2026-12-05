@@ -1,0 +1,47 @@
+# programa para el calculo y clasificacíón de las horas trabajadas semanalmente 
+# Luis David Pascumal Guevara.
+# Grupo 213022_589.
+# Programa INGENIERIA EN ANALISIS DE DATOS E INTELIGENCIA ARTIFICIAL.
+#Código Fuente: autoría propia
+
+ # Programa para el calculo y clasificacíón de las horas trabajadas semanalmente
+
+def obtener_trabajadores():
+    return [
+        ["David", 8,8,8,8,10],
+        ["Marína", 8,8,8,8,8],
+        ["Alexis", 7,8,8,7,8],
+        ["Edilma", 9,9,8,8,9]
+    ]
+
+ # Función para calcular las horas y clasifica a un trabajador
+
+def calcular_horas_trabajadas(trabajador):
+    total = 0
+
+    for horas in trabajador[1:]:                            
+        total= total + horas
+
+    # Clasificación de las horas trabajadas
+
+    if total > 40:
+        clasificacion = "sobretiempo"
+    else:
+        clasificacion = "horario estandar"
+
+ # Devolver el total de horas y la clasificación del trabajador
+
+    return total, clasificacion
+
+# obtenemos la lista de trabajadores y mostramos el reporte de horas semanales
+
+trabajadores = obtener_trabajadores()
+
+print("reporte de horas semanales:")
+
+
+for trabajador in trabajadores:
+    nombre = trabajador[0]
+    total, clasificacion = calcular_horas_trabajadas(trabajador)
+
+    print(f"{nombre}: {total} horas - {clasificacion}")
